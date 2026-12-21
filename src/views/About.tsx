@@ -63,7 +63,7 @@ export default function About() {
                 Why We{" "}<br /><span className="text-amber-500">Started This</span>
               </h2>
               <div className="space-y-5 font-dmsans text-zinc-400 leading-relaxed">
-                <p>Chris founded WaveNexus after leaving the <span className="text-white font-semibold">Marine Corps</span> and seeing how many good local businesses were getting left behind online — paying too much for agencies that didn't care, or just not knowing where to start.</p>
+                <p><Link href="/chris" className="text-white font-semibold underline underline-offset-4 decoration-amber-500 hover:text-amber-400">Chris</Link> founded WaveNexus after leaving the <span className="text-white font-semibold">Marine Corps</span> and seeing how many good local businesses were getting left behind online — paying too much for agencies that didn't care, or just not knowing where to start.</p>
                 <p>We build websites, handle SEO, and help businesses look the part online. We also built <span className="text-amber-400 font-semibold">Nexus Field</span> — our field service management app — because field service companies kept telling us the same thing: the software out there doesn't fit how we work.</p>
                 <p>We're not trying to be everything to everyone. Just really good at what we do for the clients who trust us with it.</p>
               </div>
