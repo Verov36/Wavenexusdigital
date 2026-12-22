@@ -15,6 +15,7 @@ const PAGES: Entry[] = [
   ["/services", "monthly", 0.9],
   ["/about", "monthly", 0.85],
   ["/portfolio", "monthly", 0.8],
+  ["/chris", "monthly", 0.75],
   ["/blog", "weekly", 0.85],
   ["/contact", "monthly", 0.8],
   ["/audit", "monthly", 0.8],

@@ -38,6 +38,7 @@ export default function Footer() {
                   { label: "About", to: "/about" },
                   { label: "Services", to: "/services" },
                   { label: "Portfolio", to: "/portfolio" },
+                  { label: "Meet Chris", to: "/chris" },
                   { label: "Blog", to: "/blog" },
                   { label: "Contact", to: "/contact" },
                 ].map(({ label, to }) => (
