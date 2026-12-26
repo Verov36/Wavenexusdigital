@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/Toaster";
+import CookieConsent from "@/components/CookieConsent";
 import { barlowCondensed, dmSans, jetbrainsMono } from "@/lib/fonts";
 import { site, SITE_URL } from "@/lib/seo/pages";
 import "@/styles/index.css";
@@ -45,10 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <meta httpEquiv="content-language" content="en-us" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        {/* Google Analytics. The bootstrap lives in public/ga.js rather than inline, for the CSP. */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} />
-        <script defer src="/ga.js" />
+        {/* Google Analytics is added by <CookieConsent> only after the visitor accepts. */}
         {/* Content fades in with JavaScript (motion). Without it, show everything as-is. */}
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
@@ -61,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
         </div>
         <Toaster position="top-center" />
+        <CookieConsent />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { NEXUS_FIELD } from "@/lib/comparisons";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -252,6 +253,10 @@ export default function Audit() {
                             : "What's frustrating you about your site or getting found online?"}
                           className={`${field} resize-none`} />
                       </div>
+
+                      <p className="bg-zinc-900 px-5 py-4 font-dmsans text-xs text-zinc-400 leading-relaxed">
+                        By sending this form you agree that WaveNexus may contact you by phone, text or email about your request. Message and data rates may apply; reply STOP to opt out of texts. See our <Link href="/privacy" className="text-amber-400 underline underline-offset-2">Privacy Policy</Link> and <Link href="/terms" className="text-amber-400 underline underline-offset-2">Terms</Link>.
+                      </p>
 
                       <button type="submit" disabled={sending}
                         className="w-full flex items-center justify-center gap-2 py-5 bg-amber-500 text-zinc-950 font-barlow font-800 uppercase tracking-widest text-lg hover:bg-amber-400 transition-colors disabled:opacity-60">

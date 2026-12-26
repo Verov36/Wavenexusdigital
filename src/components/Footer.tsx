@@ -4,6 +4,7 @@ import logoImage from "@/assets/logo-emblem.webp";
 import { COMPANY_INFO, TEL_HREF } from "@/lib/constants";
 import { AREAS } from "@/lib/seo/pages";
 import Year from "./Year";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 const SERVICE_AREAS = AREAS;
 
@@ -74,6 +75,20 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          <nav aria-label="Policies" className="border-t border-border pt-6 pb-6">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {[
+                { label: "Privacy Policy", to: "/privacy" },
+                { label: "Terms of Use", to: "/terms" },
+                { label: "Refund & Cancellation", to: "/refund-policy" },
+                { label: "Accessibility", to: "/accessibility" },
+              ].map(({ label, to }) => (
+                <li key={to}><Link href={to} className="text-sm text-zinc-400 hover:text-amber-400 transition-colors font-dmsans">{label}</Link></li>
+              ))}
+              <li><CookieSettingsButton label="Cookie settings" className="text-sm text-zinc-400 hover:text-amber-400 transition-colors font-dmsans" /></li>
+            </ul>
+          </nav>
 
           <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="font-jetbrains text-[10px] text-zinc-700 uppercase tracking-widest">© <Year initial={new Date().getFullYear()} /> {COMPANY_INFO.name}. All rights reserved.</p>
