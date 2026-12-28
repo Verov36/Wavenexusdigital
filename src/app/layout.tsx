@@ -61,6 +61,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
         </div>
         <Toaster position="top-center" />
+        {/* Metricool visit tracking. Its host must stay in img-src in next.config.ts. The referrer policy
+            sends the page address, so visits are counted per page; low priority stops React preloading it. */}
+        <img
+          src="https://tracker.metricool.com/c3po.jpg?hash=74335865e70acada9ec295f2625724b2"
+          alt=""
+          aria-hidden="true"
+          width={1}
+          height={1}
+          fetchPriority="low"
+          referrerPolicy="no-referrer-when-downgrade"
+          style={{ position: "absolute", opacity: 0, pointerEvents: "none" }}
+        />
       </body>
     </html>
   );
