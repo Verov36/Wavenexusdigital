@@ -30,6 +30,7 @@ Node 24 (see `engines` in package.json).
 | Header, footer and shared components | `src/components/` |
 | Fonts (self-hosted via next/font) | `src/lib/fonts.ts`, files in `src/fonts/` |
 | Security headers, CSP, redirects | `next.config.ts` (plus `scripts/csp-hashes.mjs`, see below) |
+| Cookie consent; loads every tracker, only after Accept | `src/lib/consent.ts`, notice in `src/components/CookieConsent.tsx` |
 | Google Analytics bootstrap | `public/ga.js` |
 | OpenAI (ChatGPT Ads) pixel | `public/openai-pixel.js`; `contents_viewed` pages are listed there; `lead_created` and `appointment_scheduled` (demo requests) are sent from `src/lib/analytics.ts` |
 

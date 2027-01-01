@@ -1,4 +1,4 @@
-// Google Analytics helpers. The gtag script itself is loaded by index.html (see vite.config.ts and public/ga.js).
+// Google Analytics helpers. Every function here does nothing until the visitor accepts tracking (src/lib/consent.ts).
 const GA_TRACKING_ID = "G-Y6X0LLS4FD";
 
 // Track page views

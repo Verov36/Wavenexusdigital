@@ -198,7 +198,7 @@ export default function Audit() {
                     <h2 className="font-barlow font-900 text-3xl uppercase text-white mb-2">{copy.formTitle}</h2>
                     <p className="font-dmsans text-sm text-zinc-500 mb-8">Takes about a minute. We'll only use this to get back to you.</p>
 
-                    <form onSubmit={onSubmit} className="space-y-px bg-zinc-800">
+                    <form method="post" onSubmit={onSubmit} className="space-y-px bg-zinc-800">
                       {/* Spam trap: hidden from people, bots fill it in */}
                       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                         <label>Company site<input name="company_site" tabIndex={-1} autoComplete="off" value={form.company_site} onChange={onChange} /></label>

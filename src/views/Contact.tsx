@@ -178,7 +178,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-px bg-zinc-800">
+                <form method="post" onSubmit={handleSubmit} className="space-y-px bg-zinc-800">
                   {/* Spam trap: hidden from people, bots fill it in */}
                   <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                     <label>Company site<input name="company_site" tabIndex={-1} autoComplete="off" value={form.company_site} onChange={handleChange} /></label>
