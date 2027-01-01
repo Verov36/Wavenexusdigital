@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { NEXUS_FIELD } from "@/lib/comparisons";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -92,7 +93,7 @@ export default function Audit() {
       trackLead();
       if (kind === "demo") trackAppointment();
       setSent(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 }); // smooth or instant: set in CSS, which respects reduced motion
     } catch (err) {
       toast.error(`${(err as Error).message} You can also call or text ${COMPANY_INFO.phone}.`);
     } finally {
@@ -100,8 +101,8 @@ export default function Audit() {
     }
   };
 
-  const field = "w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-700 font-dmsans text-sm outline-none focus:bg-zinc-800 transition-colors";
-  const labelCls = "block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-600 px-5 pt-4 pb-1";
+  const field = "w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-400 font-dmsans text-sm outline-none focus:bg-zinc-800 transition-colors";
+  const labelCls = "block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-400 px-5 pt-4 pb-1";
 
   return (
     <>
@@ -196,7 +197,7 @@ export default function Audit() {
                 ) : (
                   <>
                     <h2 className="font-barlow font-900 text-3xl uppercase text-white mb-2">{copy.formTitle}</h2>
-                    <p className="font-dmsans text-sm text-zinc-500 mb-8">Takes about a minute. We'll only use this to get back to you.</p>
+                    <p className="font-dmsans text-sm text-zinc-400 mb-8">Takes about a minute. We'll use it to respond to your request.</p>
 
                     <form method="post" onSubmit={onSubmit} className="space-y-px bg-zinc-800">
                       {/* Spam trap: hidden from people, bots fill it in */}
@@ -220,7 +221,7 @@ export default function Audit() {
                       </div>
 
                       <div className="bg-zinc-900">
-                        <label htmlFor="audit-website" className={labelCls}>Current Website {kind === "audit" && <span className="normal-case tracking-normal text-zinc-700">(leave blank if you don't have one)</span>}</label>
+                        <label htmlFor="audit-website" className={labelCls}>Current Website {kind === "audit" && <span className="normal-case tracking-normal text-zinc-400">(leave blank if you don't have one)</span>}</label>
                         <input id="audit-website" name="website" type="text" inputMode="url" autoComplete="url" value={form.website} onChange={onChange}
                           placeholder="yourbusiness.com" className={field} />
                       </div>
@@ -228,7 +229,7 @@ export default function Audit() {
                       <div className="grid sm:grid-cols-2 gap-px">
                         <div className="bg-zinc-900">
                           <label htmlFor="audit-trade" className={labelCls}>Type of Business</label>
-                          <select id="audit-trade" name="trade" value={form.trade} onChange={onChange} className={`${field} [&>option]:bg-zinc-900 [&>option]:text-white ${form.trade ? "" : "text-zinc-700"}`}>
+                          <select id="audit-trade" name="trade" value={form.trade} onChange={onChange} className={`${field} [&>option]:bg-zinc-900 [&>option]:text-white ${form.trade ? "" : "text-zinc-400"}`}>
                             <option value="">Select one</option>
                             {TRADES.map((t) => <option key={t} value={t}>{t}</option>)}
                           </select>
@@ -254,6 +255,10 @@ export default function Audit() {
                             : "What's frustrating you about your site or getting found online?"}
                           className={`${field} resize-none`} />
                       </div>
+
+                      <p className="bg-zinc-900 px-5 py-4 font-dmsans text-xs text-zinc-400 leading-relaxed">
+                        By sending this form you agree that WaveNexus may contact you by phone, text or email about your request. Message and data rates may apply; reply STOP to opt out of texts. See our <Link href="/privacy" className="text-amber-400 underline underline-offset-2">Privacy Policy</Link> and <Link href="/terms" className="text-amber-400 underline underline-offset-2">Terms</Link>.
+                      </p>
 
                       <button type="submit" disabled={sending}
                         className="w-full flex items-center justify-center gap-2 py-5 bg-amber-500 text-zinc-950 font-barlow font-800 uppercase tracking-widest text-lg hover:bg-amber-400 transition-colors disabled:opacity-60">

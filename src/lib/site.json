@@ -77,6 +77,26 @@
       "title": "Chris Repstein: Veteran Builder & Developer | WaveNexus",
       "description": "Chris Repstein's portfolio: Marine Corps veteran and full-stack builder of Nexus Field, Nexus Sentinel and websites for Hampton Roads businesses.",
       "dateModified": "2026-12-21"
+    },
+    "/privacy": {
+      "title": "Privacy Policy | WaveNexus Digital Invest, Norfolk, VA",
+      "description": "What WaveNexus Digital Invest collects through this website and its forms, how it is used, your cookie choices, and how to ask for your data.",
+      "dateModified": "2027-01-01"
+    },
+    "/terms": {
+      "title": "Terms of Use | WaveNexus Digital Invest, Norfolk, VA",
+      "description": "The terms for using the WaveNexus Digital Invest website, including free audits and demos, contact consent, site content and governing law.",
+      "dateModified": "2026-12-26"
+    },
+    "/refund-policy": {
+      "title": "Refund & Cancellation Policy | WaveNexus Digital Invest",
+      "description": "How payments, cancellation and refunds work for WaveNexus websites, SEO, custom apps and Nexus Field, and how to ask about a charge.",
+      "dateModified": "2026-12-26"
+    },
+    "/accessibility": {
+      "title": "Accessibility Statement | WaveNexus Digital Invest",
+      "description": "WaveNexus Digital Invest's commitment to an accessible website, the WCAG 2.1 AA standard we aim for, and how to report a problem you run into.",
+      "dateModified": "2027-01-01"
     }
   }
 }

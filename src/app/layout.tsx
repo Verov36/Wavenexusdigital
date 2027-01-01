@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/Toaster";
 import CookieConsent from "@/components/CookieConsent";
+import MotionSettings from "@/components/MotionSettings";
 import { barlowCondensed, dmSans, jetbrainsMono } from "@/lib/fonts";
 import { site, SITE_URL } from "@/lib/seo/pages";
 import "@/styles/index.css";
@@ -53,11 +54,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </noscript>
       </head>
       <body>
-        <div className="min-h-screen bg-background text-foreground flex flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+        <MotionSettings>
+          <div className="min-h-screen bg-background text-foreground flex flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </MotionSettings>
         <Toaster position="top-center" />
         <CookieConsent />
       </body>

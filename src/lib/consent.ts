@@ -1,5 +1,5 @@
 // Visitor consent for tracking. Nothing here runs until the visitor accepts, and this is the only
-// place trackers are loaded: add any new one to loadTrackers() and the cookie notice.
+// place trackers are loaded: add any new one to loadTrackers(), the cookie notice and /privacy.
 import site from "@/lib/site.json";
 
 const KEY = "wn-tracking-consent";
