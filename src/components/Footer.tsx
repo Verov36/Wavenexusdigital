@@ -4,6 +4,7 @@ import logoImage from "@/assets/logo-emblem.webp";
 import { COMPANY_INFO, TEL_HREF } from "@/lib/constants";
 import { AREAS } from "@/lib/seo/pages";
 import Year from "./Year";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 const SERVICE_AREAS = AREAS;
 
@@ -76,6 +77,7 @@ export default function Footer() {
           </div>
 
           <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <CookieSettingsButton label="Cookie settings" className="text-sm text-zinc-400 hover:text-amber-400 transition-colors font-dmsans sm:order-last" />
             <p className="font-jetbrains text-[10px] text-zinc-700 uppercase tracking-widest">© <Year initial={new Date().getFullYear()} /> {COMPANY_INFO.name}. All rights reserved.</p>
             <p className="font-jetbrains text-[10px] text-zinc-700 uppercase tracking-widest">Norfolk, VA · Serving Hampton Roads · USMC Veteran Owned</p>
           </div>
