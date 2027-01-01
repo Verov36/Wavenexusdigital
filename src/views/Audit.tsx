@@ -93,7 +93,7 @@ export default function Audit() {
       trackLead();
       if (kind === "demo") trackAppointment();
       setSent(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 }); // smooth or instant: set in CSS, which respects reduced motion
     } catch (err) {
       toast.error(`${(err as Error).message} You can also call or text ${COMPANY_INFO.phone}.`);
     } finally {
@@ -197,7 +197,7 @@ export default function Audit() {
                 ) : (
                   <>
                     <h2 className="font-barlow font-900 text-3xl uppercase text-white mb-2">{copy.formTitle}</h2>
-                    <p className="font-dmsans text-sm text-zinc-400 mb-8">Takes about a minute. We'll only use this to get back to you.</p>
+                    <p className="font-dmsans text-sm text-zinc-400 mb-8">Takes about a minute. We'll use it to respond to your request.</p>
 
                     <form method="post" onSubmit={onSubmit} className="space-y-px bg-zinc-800">
                       {/* Spam trap: hidden from people, bots fill it in */}
