@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/Toaster";
 import CookieConsent from "@/components/CookieConsent";
+import MotionSettings from "@/components/MotionSettings";
 import { barlowCondensed, dmSans, jetbrainsMono } from "@/lib/fonts";
 import { site, SITE_URL } from "@/lib/seo/pages";
 import "@/styles/index.css";
@@ -46,18 +47,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <meta httpEquiv="content-language" content="en-us" />
-        {/* Google Analytics is added by <CookieConsent> only after the visitor accepts. */}
+        {/* Trackers are not loaded here: <CookieConsent> adds them only after the visitor accepts (src/lib/consent.ts). */}
         {/* Content fades in with JavaScript (motion). Without it, show everything as-is. */}
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body>
-        <div className="min-h-screen bg-background text-foreground flex flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+        <MotionSettings>
+          <div className="min-h-screen bg-background text-foreground flex flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </MotionSettings>
         <Toaster position="top-center" />
         <CookieConsent />
       </body>

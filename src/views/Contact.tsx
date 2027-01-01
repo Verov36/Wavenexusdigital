@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { COMPANY_INFO, CrmError, TEL_HREF, submitToCrm } from "@/lib/constants";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackLead } from "@/lib/analytics";
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
 const stagger = { show: { transition: { staggerChildren: 0.08 } } };
@@ -56,6 +56,7 @@ export default function Contact() {
     try {
       await submitToCrm({ ...form, interest: CRM_INTEREST[interest || "general"] });
       trackEvent("submit", "Contact Form", interest || "General");
+      trackLead();
       toast.success("Message sent. We'll get back to you shortly.");
       setForm(empty);
       setInterest("");
@@ -158,11 +159,11 @@ export default function Contact() {
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp} transition={{ delay: 0.1 }} className="lg:col-span-3">
               <div className="bg-zinc-900 p-8 border border-border">
                 <h2 className="font-barlow font-900 text-3xl uppercase text-white mb-2">Send Us a Message</h2>
-                <p className="font-dmsans text-sm text-zinc-500 mb-8">Tell us a bit about what you're looking for.</p>
+                <p className="font-dmsans text-sm text-zinc-400 mb-8">Tell us a bit about what you're looking for.</p>
 
                 {/* Interest toggle */}
                 <div className="mb-8">
-                  <p className="font-jetbrains text-[10px] uppercase tracking-widest text-zinc-600 mb-3">I'm interested in:</p>
+                  <p className="font-jetbrains text-[10px] uppercase tracking-widest text-zinc-400 mb-3">I'm interested in:</p>
                   <div className="grid sm:grid-cols-3 gap-px bg-zinc-800">
                     {INTEREST_OPTIONS.map(({ key, title, sub }) => {
                       const active = interest === key;
@@ -170,14 +171,14 @@ export default function Contact() {
                         <button key={key} type="button" aria-pressed={active} onClick={() => setInterest(key)}
                           className={`p-5 text-left transition-all ${active ? "bg-amber-500" : "bg-zinc-900 hover:bg-zinc-800"}`}>
                           <p className={`font-barlow font-800 uppercase tracking-wider text-sm ${active ? "text-zinc-950" : "text-white"}`}>{title}</p>
-                          <p className={`font-dmsans text-xs mt-0.5 ${active ? "text-zinc-950/60" : "text-zinc-600"}`}>{sub}</p>
+                          <p className={`font-dmsans text-xs mt-0.5 ${active ? "text-zinc-950" : "text-zinc-400"}`}>{sub}</p>
                         </button>
                       );
                     })}
                   </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-px bg-zinc-800">
+                <form method="post" onSubmit={handleSubmit} className="space-y-px bg-zinc-800">
                   {/* Spam trap: hidden from people, bots fill it in */}
                   <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                     <label>Company site<input name="company_site" tabIndex={-1} autoComplete="off" value={form.company_site} onChange={handleChange} /></label>
@@ -188,20 +189,20 @@ export default function Contact() {
                     { label: "Business Name", name: "business", type: "text", placeholder: "Your Business", autoComplete: "organization" },
                   ] as const).map(({ label, name, type, placeholder, autoComplete }) => (
                     <div key={name} className="bg-zinc-900">
-                      <label htmlFor={`contact-${name}`} className="block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-600 px-5 pt-4 pb-1">{label}</label>
+                      <label htmlFor={`contact-${name}`} className="block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-400 px-5 pt-4 pb-1">{label}</label>
                       <input id={`contact-${name}`} name={name} type={type} value={form[name]} onChange={handleChange} placeholder={placeholder}
                         autoComplete={autoComplete} required
-                        className="w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-700 font-dmsans text-sm outline-none focus:bg-zinc-800 transition-colors" />
+                        className="w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-400 font-dmsans text-sm outline-none focus:bg-zinc-800 transition-colors" />
                     </div>
                   ))}
                   <div className="bg-zinc-900">
-                    <label htmlFor="contact-message" className="block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-600 px-5 pt-4 pb-1">Message</label>
+                    <label htmlFor="contact-message" className="block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-400 px-5 pt-4 pb-1">Message</label>
                     <textarea id="contact-message" name="message" value={form.message} onChange={handleChange} placeholder={messagePlaceholder} rows={5} required
-                      className="w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-700 font-dmsans text-sm outline-none resize-none focus:bg-zinc-800 transition-colors" />
+                      className="w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-400 font-dmsans text-sm outline-none resize-none focus:bg-zinc-800 transition-colors" />
                   </div>
                   <p className="bg-zinc-900 px-5 py-4 font-dmsans text-xs text-zinc-400 leading-relaxed">
-                        By sending this form you agree that WaveNexus may contact you by phone, text or email about your request. Message and data rates may apply; reply STOP to opt out of texts. See our <Link href="/privacy" className="text-amber-400 underline underline-offset-2">Privacy Policy</Link> and <Link href="/terms" className="text-amber-400 underline underline-offset-2">Terms</Link>.
-                      </p>
+                    By sending this form you agree that WaveNexus may contact you by phone, text or email about your request. Message and data rates may apply; reply STOP to opt out of texts. See our <Link href="/privacy" className="text-amber-400 underline underline-offset-2">Privacy Policy</Link> and <Link href="/terms" className="text-amber-400 underline underline-offset-2">Terms</Link>.
+                  </p>
 
                   <button type="submit" disabled={sending}
                     className="w-full flex items-center justify-center gap-2 py-5 bg-amber-500 text-zinc-950 font-barlow font-800 uppercase tracking-widest text-lg hover:bg-amber-400 transition-colors disabled:opacity-60">

@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Check, Phone, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { COMPANY_INFO, TEL_HREF, submitToCrm } from "@/lib/constants";
-import { trackEvent } from "@/lib/analytics";
+import { trackAppointment, trackEvent, trackLead } from "@/lib/analytics";
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
 const stagger = { show: { transition: { staggerChildren: 0.08 } } };
@@ -90,6 +90,8 @@ export default function Audit() {
         company_site: form.company_site,
       });
       trackEvent("submit", kind === "demo" ? "Demo Request" : "Audit Request", form.trade || "Unspecified");
+      trackLead();
+      if (kind === "demo") trackAppointment();
       setSent(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
@@ -99,8 +101,8 @@ export default function Audit() {
     }
   };
 
-  const field = "w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-700 font-dmsans text-sm outline-none focus:bg-zinc-800 transition-colors";
-  const labelCls = "block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-600 px-5 pt-4 pb-1";
+  const field = "w-full bg-transparent px-5 pb-4 text-white placeholder:text-zinc-400 font-dmsans text-sm outline-none focus:bg-zinc-800 transition-colors";
+  const labelCls = "block font-jetbrains text-[10px] uppercase tracking-widest text-zinc-400 px-5 pt-4 pb-1";
 
   return (
     <>
@@ -195,9 +197,9 @@ export default function Audit() {
                 ) : (
                   <>
                     <h2 className="font-barlow font-900 text-3xl uppercase text-white mb-2">{copy.formTitle}</h2>
-                    <p className="font-dmsans text-sm text-zinc-500 mb-8">Takes about a minute. We'll only use this to get back to you.</p>
+                    <p className="font-dmsans text-sm text-zinc-400 mb-8">Takes about a minute. We'll only use this to get back to you.</p>
 
-                    <form onSubmit={onSubmit} className="space-y-px bg-zinc-800">
+                    <form method="post" onSubmit={onSubmit} className="space-y-px bg-zinc-800">
                       {/* Spam trap: hidden from people, bots fill it in */}
                       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
                         <label>Company site<input name="company_site" tabIndex={-1} autoComplete="off" value={form.company_site} onChange={onChange} /></label>
@@ -219,7 +221,7 @@ export default function Audit() {
                       </div>
 
                       <div className="bg-zinc-900">
-                        <label htmlFor="audit-website" className={labelCls}>Current Website {kind === "audit" && <span className="normal-case tracking-normal text-zinc-700">(leave blank if you don't have one)</span>}</label>
+                        <label htmlFor="audit-website" className={labelCls}>Current Website {kind === "audit" && <span className="normal-case tracking-normal text-zinc-400">(leave blank if you don't have one)</span>}</label>
                         <input id="audit-website" name="website" type="text" inputMode="url" autoComplete="url" value={form.website} onChange={onChange}
                           placeholder="yourbusiness.com" className={field} />
                       </div>
@@ -227,7 +229,7 @@ export default function Audit() {
                       <div className="grid sm:grid-cols-2 gap-px">
                         <div className="bg-zinc-900">
                           <label htmlFor="audit-trade" className={labelCls}>Type of Business</label>
-                          <select id="audit-trade" name="trade" value={form.trade} onChange={onChange} className={`${field} [&>option]:bg-zinc-900 [&>option]:text-white ${form.trade ? "" : "text-zinc-700"}`}>
+                          <select id="audit-trade" name="trade" value={form.trade} onChange={onChange} className={`${field} [&>option]:bg-zinc-900 [&>option]:text-white ${form.trade ? "" : "text-zinc-400"}`}>
                             <option value="">Select one</option>
                             {TRADES.map((t) => <option key={t} value={t}>{t}</option>)}
                           </select>
