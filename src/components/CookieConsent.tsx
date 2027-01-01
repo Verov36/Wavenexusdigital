@@ -44,8 +44,9 @@ export default function CookieConsent() {
           ) : (
             <>
               We&apos;d like to use Google Analytics, Metricool and OpenAI to see which pages are useful and whether our
-              ads work. They may set cookies, and they receive the pages you visit and whether you send a form, but not
-              your contact details or message. They&apos;re off unless you accept.
+              ads work. They&apos;re off unless you accept. They may set cookies, and they receive the pages you visit, some
+              buttons you click and whether you send a form. Google also gets the type of business or service you pick. We
+              don&apos;t send them your contact details or message.
               {current && <> Your current choice: {current === "granted" ? "accepted" : "declined"}.</>}
             </>
           )}
