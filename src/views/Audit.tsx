@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Check, Phone, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { COMPANY_INFO, TEL_HREF, submitToCrm } from "@/lib/constants";
-import { trackEvent, trackLead } from "@/lib/analytics";
+import { trackAppointment, trackEvent, trackLead } from "@/lib/analytics";
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
 const stagger = { show: { transition: { staggerChildren: 0.08 } } };
@@ -90,6 +90,7 @@ export default function Audit() {
       });
       trackEvent("submit", kind === "demo" ? "Demo Request" : "Audit Request", form.trade || "Unspecified");
       trackLead();
+      if (kind === "demo") trackAppointment();
       setSent(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {

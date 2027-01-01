@@ -14,8 +14,15 @@
 })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
 
 oaiq("init", { pixelId: "F3R64hT6w3bcRtRgKTi1qe" });
+
+// Sends page_viewed for every page, plus contents_viewed on the pages that present a service or product.
+window.oaiqPageView = function (path, title) {
+  var page = { id: path, content_type: "page" };
+  if (title) page.name = title;
+  oaiq("measure", "page_viewed", { type: "contents", contents: [page] });
+  if (/^\/(services|custom-apps|nexus-field|web-design)(\/|$)/.test(path)) {
+    oaiq("measure", "contents_viewed", { type: "contents", contents: [Object.assign({}, page, { content_type: "product" })] });
+  }
+};
 // First page of the visit. Later client-side navigations are sent by trackPageView() in src/lib/analytics.ts.
-oaiq("measure", "page_viewed", {
-  type: "contents",
-  contents: [{ id: location.pathname, name: document.title, content_type: "page" }],
-});
+oaiqPageView(location.pathname, document.title);
