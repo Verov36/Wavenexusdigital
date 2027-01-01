@@ -8,6 +8,22 @@ export function trackPageView(url: string) {
       page_path: url,
     });
   }
+  openaiPixel("page_viewed", {
+    type: "contents",
+    contents: [{ id: url.split("?")[0], content_type: "page" }],
+  });
+}
+
+// OpenAI (ChatGPT Ads) pixel, set up in public/openai-pixel.js.
+function openaiPixel(event: string, data: Record<string, unknown>) {
+  if (typeof window !== "undefined" && (window as any).oaiq) {
+    (window as any).oaiq("measure", event, data);
+  }
+}
+
+// Ad conversion: call only after a form was accepted by the CRM. Sends no contact details.
+export function trackLead() {
+  openaiPixel("lead_created", { type: "customer_action" });
 }
 
 // Track custom events

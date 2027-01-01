@@ -29,7 +29,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const EXTERNAL_SCRIPT_HOSTS = ["https://www.googletagmanager.com"];
+const EXTERNAL_SCRIPT_HOSTS = ["https://www.googletagmanager.com", "https://bzrcdn.openai.com"];
 const MARKER = 'http-equiv="Content-Security-Policy"';
 export const DONE_FILE = "csp-hashes.done";
 

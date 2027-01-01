@@ -49,6 +49,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Google Analytics. The bootstrap lives in public/ga.js rather than inline, for the CSP. */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} />
         <script defer src="/ga.js" />
+        {/* OpenAI (ChatGPT Ads) conversion pixel. Load it only here: one setup script per page. */}
+        <script defer src="/openai-pixel.js" />
         {/* Content fades in with JavaScript (motion). Without it, show everything as-is. */}
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>

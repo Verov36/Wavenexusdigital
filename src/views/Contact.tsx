@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { COMPANY_INFO, CrmError, TEL_HREF, submitToCrm } from "@/lib/constants";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackLead } from "@/lib/analytics";
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
 const stagger = { show: { transition: { staggerChildren: 0.08 } } };
@@ -56,6 +56,7 @@ export default function Contact() {
     try {
       await submitToCrm({ ...form, interest: CRM_INTEREST[interest || "general"] });
       trackEvent("submit", "Contact Form", interest || "General");
+      trackLead();
       toast.success("Message sent. We'll get back to you shortly.");
       setForm(empty);
       setInterest("");

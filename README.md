@@ -31,6 +31,7 @@ Node 24 (see `engines` in package.json).
 | Fonts (self-hosted via next/font) | `src/lib/fonts.ts`, files in `src/fonts/` |
 | Security headers, CSP, redirects | `next.config.ts` (plus `scripts/csp-hashes.mjs`, see below) |
 | Google Analytics bootstrap | `public/ga.js` |
+| OpenAI (ChatGPT Ads) pixel | `public/openai-pixel.js`; page views and `lead_created` are sent from `src/lib/analytics.ts` |
 
 ### Adding a page
 
