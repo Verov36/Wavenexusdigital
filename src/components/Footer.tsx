@@ -77,7 +77,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Policies" className="border-t border-border pt-6 pb-6">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {[
                 { label: "Privacy Policy", to: "/privacy" },
                 { label: "Terms of Use", to: "/terms" },
