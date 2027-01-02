@@ -45,7 +45,7 @@
     "/blog": {
       "title": "Field Service & Local SEO Blog | WaveNexus Digital Invest",
       "description": "Articles on websites, local SEO, AI search and field service software for contractors and local businesses in Hampton Roads, VA.",
-      "dateModified": "2026-10-31"
+      "dateModified": "2027-01-02"
     },
     "/blog/field-service-software-vs-spreadsheets": {
       "title": "Field Service Software vs. Spreadsheets: Which Saves More?",
@@ -62,6 +62,22 @@
       "datePublished": "2026-07-17",
       "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200",
       "dateModified": "2026-10-31"
+    },
+    "/blog/not-showing-up-on-google-maps": {
+      "title": "Not on Google Maps? 6 Things Local Shops Should Check",
+      "description": "Your shop does good work but doesn't show up on Google Maps. Six things to check on your Business Profile and website, in plain English.",
+      "headline": "Why Your Shop Doesn't Show Up on Google Maps: Six Things to Check",
+      "datePublished": "2027-01-02",
+      "image": "https://wavenexusdigitalinvest.com/og-image.jpg",
+      "dateModified": "2027-01-02"
+    },
+    "/blog/whiteboard-dispatch-cost": {
+      "title": "What Whiteboard Dispatch Really Costs an HVAC Shop",
+      "description": "The whiteboard is free. The missed updates, second trips and \"where's my tech?\" calls aren't. Here's where the cost hides and how to find it in your shop.",
+      "headline": "What Running Dispatch Off a Whiteboard Costs a Shop",
+      "datePublished": "2027-01-02",
+      "image": "https://wavenexusdigitalinvest.com/og-image.jpg",
+      "dateModified": "2027-01-02"
     },
     "/contact": {
       "title": "Contact WaveNexus: Web Designer in Norfolk, VA",
