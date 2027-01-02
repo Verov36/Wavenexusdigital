@@ -21,6 +21,8 @@ const PAGES: Entry[] = [
   ["/audit", "monthly", 0.8],
   ["/blog/field-service-software-vs-spreadsheets", "monthly", 0.8],
   ["/blog/parts-walking-off-trucks", "monthly", 0.8],
+  ["/blog/not-showing-up-on-google-maps", "monthly", 0.8],
+  ["/blog/whiteboard-dispatch-cost", "monthly", 0.8],
   // Service-area pages; the Hampton Roads hub ranks a little higher
   ...AREAS.map((a): Entry => [`/web-design/${a.slug}`, "monthly", a.slug === AREA_HUB ? 0.85 : 0.8]),
 ];

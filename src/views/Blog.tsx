@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, BookOpen, Calendar } from "lucide-react";
+import { googleMapsArticle } from "@/lib/blog/google-maps";
+import { whiteboardArticle } from "@/lib/blog/whiteboard";
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
 const stagger = { show: { transition: { staggerChildren: 0.07 } } };
@@ -17,6 +19,24 @@ type Post = {
 };
 
 const posts: Post[] = [
+  {
+    category: googleMapsArticle.category,
+    date: googleMapsArticle.date,
+    title: `${googleMapsArticle.title} ${googleMapsArticle.titleAccent}`,
+    excerpt: googleMapsArticle.excerpt,
+    readTime: googleMapsArticle.readTime,
+    featured: true,
+    slug: "/blog/not-showing-up-on-google-maps",
+  },
+  {
+    category: whiteboardArticle.category,
+    date: whiteboardArticle.date,
+    title: `${whiteboardArticle.title} ${whiteboardArticle.titleAccent}`,
+    excerpt: whiteboardArticle.excerpt,
+    readTime: whiteboardArticle.readTime,
+    featured: true,
+    slug: "/blog/whiteboard-dispatch-cost",
+  },
   {
     category: "Field Service Tech",
     date: "Jul 17, 2026",
